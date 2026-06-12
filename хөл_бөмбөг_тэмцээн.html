@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Группийн Хөл Бөмбөгийн Тэмцээн 2026</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Noto+Sans:wght@400;500;600&display=swap');
+
+    :root {
+      --green-dark: #1a4a2e;
+      --green-mid: #2d7a4f;
+      --green-field: #3aa864;
+      --yellow: #f5c518;
+      --white: #ffffff;
+      --off-white: #f0f7f3;
+      --gray: #6b7280;
+      --text-dark: #0f1f17;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text-dark);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--green-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 60px 20px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg,   transparent, transparent 48px, rgba(255,255,255,0.04) 48px, rgba(255,255,255,0.04) 50px),
+        repeating-linear-gradient(90deg,  transparent, transparent 48px, rgba(255,255,255,0.04) 48px, rgba(255,255,255,0.04) 50px);
+    }
+    .hero-ball {
+      font-size: 64px;
+      margin-bottom: 16px;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 5vw, 42px);
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.2;
+      position: relative;
+    }
+    .hero h1 span { color: var(--yellow); }
+    .hero-sub { margin-top: 10px; font-size: 15px; opacity: .75; position: relative; }
+    .hero-badge {
+      display: inline-block;
+      margin-top: 24px;
+      background: var(--yellow);
+      color: var(--green-dark);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2px;
+      padding: 6px 20px;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+
+    /* ── GREETING ── */
+    .greeting {
+      background: var(--green-dark);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+    .greeting p { font-size: 15px; line-height: 1.7; opacity: .92; }
+    .greeting strong { color: var(--yellow); }
+
+    /* ── INFO CARDS ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 480px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 20px;
+      border-left: 4px solid var(--green-field);
+      box-shadow: 0 1px 4px rgba(0,0,0,.07);
+    }
+    .info-card .icon { font-size: 24px; margin-bottom: 8px; display: block; }
+    .info-card .label {
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gray); font-weight: 600; margin-bottom: 4px;
+    }
+    .info-card .value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px; font-weight: 600; color: var(--green-dark); line-height: 1.3;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px; font-weight: 700;
+      color: var(--green-dark);
+      letter-spacing: .5px;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 2px;
+      background: linear-gradient(to right, var(--green-field), transparent);
+      border-radius: 1px;
+    }
+
+    /* ── SCHEDULE ── */
+    .schedule {
+      background: var(--white); border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 28px;
+    }
+    .schedule-row {
+      display: flex; align-items: center;
+      padding: 14px 20px; border-bottom: 1px solid #e8f0ec;
+    }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-time {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px; font-weight: 700; color: var(--green-field); min-width: 80px;
+    }
+    .schedule-desc { font-size: 14px; color: var(--text-dark); line-height: 1.4; }
+    .schedule-row.note .schedule-time {
+      font-size: 13px; color: var(--gray);
+      font-family: 'Noto Sans', sans-serif; font-weight: 400;
+    }
+
+    /* ── RULES ── */
+    .rules {
+      background: var(--white); border-radius: 8px;
+      padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 28px;
+    }
+    .rules ul { list-style: none; }
+    .rules ul li {
+      padding: 7px 0; border-bottom: 1px solid #eef3f0;
+      font-size: 14px; line-height: 1.5; display: flex; gap: 10px;
+    }
+    .rules ul li:last-child { border-bottom: none; }
+    .rules ul li::before { content: '▸'; color: var(--green-field); flex-shrink: 0; margin-top: 1px; }
+
+    /* ── ADVISORY ── */
+    .advisory { border-radius: 8px; padding: 18px 22px; margin-bottom: 16px; }
+    .advisory.weather { background: #e8f4fd; border-left: 4px solid #3b9fd4; }
+    .advisory.health  { background: #fef3f0; border-left: 4px solid #e05a3a; }
+    .advisory-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px; font-weight: 600; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .advisory ul { list-style: none; }
+    .advisory ul li {
+      font-size: 13.5px; line-height: 1.55; padding: 4px 0 4px 16px; position: relative;
+    }
+    .advisory ul li::before { content: '•'; position: absolute; left: 0; color: var(--gray); }
+
+    /* ── TEAMS SECTION ── */
+    .teams-wrapper { margin-bottom: 28px; }
+    .team-block {
+      background: var(--white); border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07); margin-bottom: 20px; overflow: hidden;
+    }
+    .team-header {
+      background: var(--green-dark); color: var(--white);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .team-header .team-icon { font-size: 22px; }
+    .team-header h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px; font-weight: 700; letter-spacing: .5px;
+    }
+    .team-table { width: 100%; border-collapse: collapse; }
+    .team-table thead tr { background: #f0f7f3; }
+    .team-table th {
+      text-align: left; padding: 10px 14px;
+      font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--gray); font-weight: 600; border-bottom: 2px solid #dce9e2;
+    }
+    .team-table td {
+      padding: 10px 14px; font-size: 13.5px;
+      border-bottom: 1px solid #eef3f0; vertical-align: middle;
+    }
+    .team-table tbody tr:last-child td { border-bottom: none; }
+    .team-table tbody tr:hover { background: #f7fbf8; }
+    .num-badge {
+      display: inline-block;
+      background: var(--green-dark); color: var(--yellow);
+      font-family: 'Oswald', sans-serif; font-weight: 700;
+      font-size: 14px; width: 30px; height: 30px;
+      border-radius: 50%; text-align: center; line-height: 30px;
+    }
+    .role-tag {
+      display: inline-block;
+      background: #e8f4ee; color: var(--green-dark);
+      font-size: 12px; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+    }
+    .photo-placeholder {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-field), var(--green-dark));
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 14px; font-weight: 700;
+      font-family: 'Oswald', sans-serif;
+    }
+    @media (max-width: 560px) {
+      .team-table .hide-mobile { display: none; }
+      .team-table td, .team-table th { padding: 8px 10px; }
+    }
+
+    /* ── FOOTER BANNER ── */
+    .footer-banner {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      color: var(--white); border-radius: 8px;
+      padding: 28px; text-align: center; margin-bottom: 28px;
+    }
+    .footer-banner p { font-size: 14.5px; line-height: 1.7; opacity: .92; max-width: 500px; margin: 0 auto 16px; }
+    .footer-banner .closing {
+      font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; color: var(--yellow);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-ball">⚽</span>
+  <h1>ГРУППИЙН <span>ХӨЛ БӨМБӨГИЙН</span><br>ТЭМЦЭЭН 2026</h1>
+  <p class="hero-sub">Оролцогчдод зориулсан мэдээлэл ба удирдамж</p>
+  <span class="hero-badge">МОГУЛЧУУД АА — АМЖИЛТ ХҮСЬЕ!</span>
+</div>
+
+<div class="container">
+
+  <!-- GREETING -->
+  <div class="greeting">
+    <p>Сайн байцгаана уу, <strong>Могулчууд</strong> аа! Хөл бөмбөгийн аварга шалгаруулах тэмцээн маань удахгүй болох гэж байна. Доорх мэдээлэл болон удирдамжтай сайтар танилцана уу.</p>
+  </div>
+
+  <!-- INFO CARDS -->
+  <div class="info-grid">
+    <div class="info-card">
+      <span class="icon">📅</span>
+      <div class="label">Огноо</div>
+      <div class="value">2026 оны 6-р сарын 20</div>
+    </div>
+    <div class="info-card">
+      <span class="icon">📍</span>
+      <div class="label">Байршил</div>
+      <div class="value">Бага Тэнгэрийн Ам — Ногоон Талбай</div>
+    </div>
+    <div class="info-card">
+      <span class="icon">👥</span>
+      <div class="label">Тоглогчид</div>
+      <div class="value">8 тоглогч + 1 хаалгач = 9</div>
+    </div>
+    <div class="info-card">
+      <span class="icon">👕</span>
+      <div class="label">Хувцас</div>
+      <div class="value">Жигдрэлт хувцас, хувийн дугаартай</div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="section-title">🕐 Тоглолтын хуваарь</div>
+  <div class="schedule">
+    <div class="schedule-row">
+      <div class="schedule-time">08:30</div>
+      <div class="schedule-desc">Тоглолт эхэлнэ</div>
+    </div>
+    <div class="schedule-row">
+      <div class="schedule-time">12:00</div>
+      <div class="schedule-desc">Тэмцээний нээлтийн арга хэмжээ</div>
+    </div>
+    <div class="schedule-row note">
+      <div class="schedule-time">📋 Тэмдэглэл</div>
+      <div class="schedule-desc">Зоо сугалсны дараа тоглолтын хуваариуд нэмэгдэж орно. Тэмцээнийг мэргэжлийн шүүгчид мэргэжлийн холбооны дүрмийн дагуу удирдан явуулна.</div>
+    </div>
+  </div>
+
+  <!-- PREP -->
+  <div class="section-title">📌 Тэмцээнд ирэхдээ</div>
+  <div class="rules">
+    <ul>
+      <li>Спорт хувцас, тохиромжтой гуталтай ирэх</li>
+      <li>Ус болон шаардлагатай хувийн хэрэглээний зүйлсээ авчрах</li>
+      <li>Тоглолтоос өмнө бүртгэлээ баталгаажуулах</li>
+      <li>Багийн ахлагчийн мэдээлэл, зааврыг дагаж мөрдөх</li>
+    </ul>
+  </div>
+
+  <!-- WEATHER -->
+  <div class="section-title">🌦️ Цаг агаарын анхааруулга</div>
+  <div class="advisory weather" style="margin-bottom:28px;">
+    <div class="advisory-title">☀️ Цаг агаартай холбоотой анхаарах зүйлс</div>
+    <ul>
+      <li>Нарны шууд тусгалтай үед малгай өмсөх, нарны тос хэрэглэхийг зөвлөж байна.</li>
+      <li>Ус сайн ууж, шингэний дутагдалд орохоос сэргийлээрэй.</li>
+      <li>Бороо орсон тохиолдолд талбайн гадаргуу халтиргаа үүсгэж болзошгүй тул болгоомжтой хөдөлгөөн хийх шаардлагатай.</li>
+      <li>Цаг агаарын нөхцөл өөрчлөгдөх үед зохион байгуулагчдын мэдээллийг дагана уу.</li>
+    </ul>
+  </div>
+
+  <!-- HEALTH -->
+  <div class="section-title">🩹 Бэртэлээс урьдчилан сэргийлэх</div>
+  <div class="advisory health" style="margin-bottom:28px;">
+    <div class="advisory-title">🏃 Эрүүл мэндийн зөвлөмж</div>
+    <ul>
+      <li>Тоглолтын өмнө заавал халаалт хийж, булчин шөрмөсөө бэлтгэх.</li>
+      <li>Өөрийн биеийн боломжид тохируулан ачааллаа тохируулах.</li>
+      <li>Бэртэл, өвдөлт мэдрэгдвэл тоглолтоо үргэлжлүүлэхгүйгээр багийн ахлагч эсвэл зохион байгуулагчид мэдэгдэх.</li>
+      <li>Хүчтэй мөргөлдөөн, эрсдэлтэй тоглолтоос зайлсхийж, спортын ёс зүйг баримтлах.</li>
+      <li>Архаг хууч өвчин, бэртэлтэй оролцогчид өөрийн эрүүл мэндийн байдлыг харгалзан оролцохыг зөвлөж байна.</li>
+    </ul>
+  </div>
+
+  <!-- TEAMS -->
+  <div class="section-title">🏟️ Тэмцээнд оролцогчдын мэдээлэл</div>
+  <div class="teams-wrapper">
+
+    <!-- Новелсофт -->
+    <div class="team-block">
+      <div class="team-header">
+        <span class="team-icon">🔵</span>
+        <h3>Новелсофт ХХК</h3>
+      </div>
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Овог, нэр</th>
+            <th class="hide-mobile">Албан тушаал</th>
+            <th>№</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="photo-placeholder">ГГ</div></td>
+            <td>Г. Ган-Эрдэнэ</td>
+            <td class="hide-mobile">Аналитик багийн ахлагч</td>
+            <td><span class="num-badge">5</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ЦБ</div></td>
+            <td>Ц. Барсболд</td>
+            <td class="hide-mobile">Дата аналист</td>
+            <td><span class="num-badge">11</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">БЦ</div></td>
+            <td>Б. Цэрэндорж</td>
+            <td class="hide-mobile">Дата инженер</td>
+            <td><span class="num-badge">2</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ГД</div></td>
+            <td>Г. Дэмбэрэлнямбуу</td>
+            <td class="hide-mobile">Дата аналист</td>
+            <td><span class="num-badge">3</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ТУ</div></td>
+            <td>Т. Ууганбаяр</td>
+            <td class="hide-mobile">Дата инженер</td>
+            <td><span class="num-badge">8</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ДУ</div></td>
+            <td>Д. Ууганбаяр</td>
+            <td class="hide-mobile">Программист</td>
+            <td><span class="num-badge">7</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ЛМ</div></td>
+            <td>Л. Маргулан</td>
+            <td class="hide-mobile">Ахлах шийдлийн инженер</td>
+            <td><span class="num-badge">6</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ХТ</div></td>
+            <td>Х. Төгс-Эрдэнэ</td>
+            <td class="hide-mobile">Ахлах дата инженер</td>
+            <td><span class="num-badge">4</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">АЖ</div></td>
+            <td>А. Жаргалан</td>
+            <td class="hide-mobile">Ахлах программист</td>
+            <td><span class="num-badge">9</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ТД</div></td>
+            <td>Т. Доржням</td>
+            <td class="hide-mobile">Дата инженер</td>
+            <td><span class="num-badge">10</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ЖТ</div></td>
+            <td>Ж. Төгөлдөр</td>
+            <td class="hide-mobile">Программист</td>
+            <td><span class="num-badge">5</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ЭӨ</div></td>
+            <td>Э. Өлзийбат</td>
+            <td class="hide-mobile">Борлуулалтын мэргэжилтэн</td>
+            <td><span class="num-badge">33</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">БА</div></td>
+            <td>Б. Амарбат</td>
+            <td class="hide-mobile">Программист</td>
+            <td><span class="num-badge">75</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Могул Экспресс -->
+    <div class="team-block">
+      <div class="team-header">
+        <span class="team-icon">🟡</span>
+        <h3>Могул Экспресс ХХК</h3>
+      </div>
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Овог, нэр</th>
+            <th class="hide-mobile">Албан тушаал</th>
+            <th>Позици</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="photo-placeholder">МУ</div></td>
+            <td>М. Урандөш</td>
+            <td class="hide-mobile">Гүйцэтгэх Захирал</td>
+            <td><span class="role-tag">Төвийн Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">БМ</div></td>
+            <td>Б. Мөнхбат</td>
+            <td class="hide-mobile">Нярав</td>
+            <td><span class="role-tag">Хаалгач</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ЗГ</div></td>
+            <td>З. Гантулга</td>
+            <td class="hide-mobile">Нярав</td>
+            <td><span class="role-tag">Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ДБ</div></td>
+            <td>Д. Билэгнэмэх</td>
+            <td class="hide-mobile">Түгээлтийн менежер</td>
+            <td><span class="role-tag">Төвийн Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ДЭ</div></td>
+            <td>Д. Энхбаатар</td>
+            <td class="hide-mobile">Жолооч</td>
+            <td><span class="role-tag">Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">НБ</div></td>
+            <td>Н. Батболд</td>
+            <td class="hide-mobile">Гаалийн мэргэжилтэн</td>
+            <td><span class="role-tag">Хагас Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ББ</div></td>
+            <td>Б. Батбуян</td>
+            <td class="hide-mobile">Гаалийн мэргэжилтэн</td>
+            <td><span class="role-tag">Хагас Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ДЭ</div></td>
+            <td>Д. Энх-Амар</td>
+            <td class="hide-mobile">Түгээлтийн ахлах</td>
+            <td><span class="role-tag">Хагас Хамгаалагч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">БО</div></td>
+            <td>Б. Оюунбат</td>
+            <td class="hide-mobile">Жолооч</td>
+            <td><span class="role-tag">Довтлогч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">НБ</div></td>
+            <td>Н. Билгүүн</td>
+            <td class="hide-mobile">Жолооч</td>
+            <td><span class="role-tag">Довтлогч</span></td>
+          </tr>
+          <tr>
+            <td><div class="photo-placeholder">ДБ</div></td>
+            <td>Д. Батбаяр</td>
+            <td class="hide-mobile">Оролгын нярав</td>
+            <td><span class="role-tag">Хамгаалагч</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- /teams-wrapper -->
+
+  <!-- FOOTER BANNER -->
+  <div class="footer-banner">
+    <p>🤝 Тэмцээний гол зорилго бол <strong>хамтын ажиллагаа, нөхөрлөл, эрүүл амьдралын хэв маягийг дэмжих</strong> юм. Иймд харилцан хүндэтгэлтэй, аюулгүй оролцож, хөгжилтэй дурсамж бүтээцгээе.</p>
+    <div class="closing">Бүх баг тамирчдадаа амжилт хүсье! ⚽🏆</div>
+  </div>
+
+</div><!-- /container -->
+</body>
+</html>
